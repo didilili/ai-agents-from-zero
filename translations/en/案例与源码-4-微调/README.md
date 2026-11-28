@@ -1,6 +1,6 @@
 # Keyword Fine-Tuning: Course Data and Configuration
 
-Chapters 29-33 use the `keywords-clean` data here. First complete the data preparation, training, evaluation, and export according to the chapters; when you need to compare answers or curves, open `examples/` and `results/`.
+Chapters 29-33 use the `keywords-clean` data in the [fine-tuning source materials](../../../案例与源码-4-微调/). Paths below are relative to that directory. First complete the data preparation, training, evaluation, and export according to the chapters; when you need to compare answers or curves, open `examples/` and `results/`.
 
 ## Where to Start
 
@@ -26,9 +26,10 @@ Chapters 29-33 use the `keywords-clean` data here. First complete the data prepa
 | `processed/keywords-clean/dataset_info.json` | Registry table required by LLaMA-Factory to read the three datasets |
 | `processed/keywords-clean/cleaning_report.json`, `manifest.json` | Processing details, source, and split notes |
 
-To reproduce the processing in this directory, save the results to a directory that does not yet exist:
+To reproduce the processing, run these commands from the repository root. Choose an output directory that does not yet exist.
 
 ```bash
+cd "案例与源码-4-微调"
 python3 prepare_keywords_dataset.py \
   --source keywords_data_sharegpt_small.jsonl \
   --seed chapter-29-v1 \
@@ -37,7 +38,7 @@ python3 prepare_keywords_dataset.py \
 
 The seed `chapter-29-v1` is used to fix the grouping; keep this value when following along. The script checks the single-turn ShareGPT structure, normalizes keyword formatting, and deduplicates; it stops if it encounters conflicting answers or remaining formatting problems. It is not a substitute for content review, nor can it identify all similar inputs. Reference answers may still contain questionable content; when preparing your own data, you should continue to review the wording against the original sources.
 
-Both the full dataset and the small files are in this directory; use the small files for the main course flow. The full dataset contains all small samples; do not treat the two as independent training and test sets.
+Use the small files in the source materials for the main course flow. The full dataset contains all small samples; do not treat the two as independent training and test sets.
 
 ## Scripts and Configurations
 
